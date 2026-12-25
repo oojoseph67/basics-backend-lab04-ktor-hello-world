@@ -1,0 +1,56 @@
+LABORATORY WORK 4 — KTRO HELLO WORLD REST API
+================================================
+
+Repository: https://github.com/oojoseph67/basics-backend-lab04-ktor-hello-world
+Initial code commit: cea15fa
+
+WHAT WAS BUILT
+--------------
+A Ktor 2.3.7 (Netty) REST API with kotlinx.serialization JSON:
+- GET  /                  -> "Hello, Ktor!"
+- GET  /health            -> {"status":"UP"}
+- GET  /api/messages      -> list of messages
+- GET  /api/messages/{id} -> one message
+- POST /api/messages      -> create message, HTTP 201
+
+Source: src/main/kotlin/com/example/Application.kt
+Tests:  src/test/kotlin/com/example/ApplicationTest.kt
+
+HOW TO RUN
+----------
+    ./gradlew run
+    curl http://localhost:8080/
+    curl http://localhost:8080/health
+    curl http://localhost:8080/api/messages
+
+HOW TO TEST
+-----------
+    ./gradlew test
+Tests: 2 passed (`testRoot`, `testHealth`).
+
+SCREENSHOTS (IntelliJ window only)
+----------------------------------
+- screenshots/01-hello-ktor.png   — Application.kt open; terminal shows GET /,
+  GET /health and GET /api/messages responses.
+- screenshots/02-create-message.png — POST /api/messages returns 201 and
+  GET /api/messages/1 returns the created message.
+- screenshots/03-tests.png        — `./gradlew test --rerun-tasks` output:
+  ApplicationTest tests PASSED, BUILD SUCCESSFUL.
+
+DELIVERABLES CHECKLIST
+----------------------
+[x] Ktor server with routing and JSON content negotiation
+[x] Required endpoints including / and /health
+[x] Automated tests passing
+[x] Screenshots of live curl requests and test results (IntelliJ window only)
+[x] README.md and notes.txt
+[x] Public GitHub repository pushed
+
+DEVIATIONS / NOTES
+------------------
+- Handout kept routing at top level inside `embeddedServer`; it was extracted
+  into `fun Application.module()` and `main()` calls
+  `embeddedServer(Netty, port = 8080, host = "0.0.0.0", module = Application::module)`
+  so tests can install the same module via `application { module() }`.
+- Added the missing `import io.ktor.server.request.*` (needed for `call.receive`).
+- Added `src/main/resources/logback.xml` to keep log output concise.
